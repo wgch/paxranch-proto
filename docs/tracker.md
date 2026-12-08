@@ -1,8 +1,12 @@
 # Pax Ranch House — tracker
 
-_Last updated 2026-09-28._ Deployment is a manual upload through GoDaddy cPanel; nothing in this repo deploys. "Deployed" below means live on paxranch.com. Host behaviour and the upload checklist are in [docs/memory/live-host-deployment.md](memory/live-host-deployment.md).
+_Last updated 2026-12-08._ Deployment is a manual upload through GoDaddy cPanel; nothing in this repo deploys. "Deployed" below means live on paxranch.com. Host behaviour and the upload checklist are in [docs/memory/live-host-deployment.md](memory/live-host-deployment.md).
 
 ## Open
+
+### Decide first: is this still the site that goes live?
+- **A newer Pax Ranch site may replace this one.** The separate `paxranch-core` repo (github.com/wgch/paxranch-core) calls itself the Pax Ranch "direct-booking site + staff dashboard" and was still merging work on 2026-12-08. If its site goes live on paxranch.com, the pre-deploy list below is moot. Owner to confirm before anyone works through it.
+- **The two repos disagree about the property.** `paxranch-core` describes two villas, Villa Caritas and Villa Gaudium (3 bedrooms each, private pool), plus Exclusive Use. This site describes The Main House (5 bedrooms) and The Cottage (4 bedrooms), with its own nightly rates. Owner to say which is current before any property copy here is edited or deployed. Details: [docs/memory/sibling-repos.md](memory/sibling-repos.md).
 
 ### Must fix before uploading the redesign
 - **Invented press names in the footer.** "East Africa Traveller", "The Safari Journal" and "Town & Country Escapes" are placeholders, marked TODO in the footer of all 9 pages. Publishing them would claim press coverage that doesn't exist. Replace them with real coverage or remove the Press block.

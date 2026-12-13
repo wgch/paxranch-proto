@@ -1,4 +1,4 @@
-// Pax Ranch House — enquiry form submission.
+// Pax Ranch — enquiry form submission.
 // Posts the booking and contact forms to enquiry.php (Resend-backed),
 // with inline loading / success / error states.
 
@@ -45,7 +45,7 @@
         .then(function (data) {
           if (data && data.ok) {
             form.reset();
-            setStatus('Thank you — your enquiry has been sent. We will reply personally, usually within 24 hours.', 'ok');
+            setStatus('Thank you — your enquiry has been sent. We will reply personally by email.', 'ok');
           } else {
             setStatus(
               (data && data.error) ||

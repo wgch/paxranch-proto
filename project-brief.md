@@ -2,6 +2,8 @@
 
 This brief is written for an AI coding agent (Claude Code) to convert a static HTML/CSS prototype into a production-ready Nuxt 3 application. The prototype lives alongside this file in the same directory.
 
+> ⚠️ **Out of date since 2026-12-13.** The site now mirrors delaire.co.za (white/navy, Newsreader + Optima, square outlined buttons). The property facts have also changed: the brand is "Pax Ranch", with Villa Caritas and Villa Gaudium, and there is no Main House or Cottage. `shared.css`, the HTML pages, [docs/memory/design-system-delaire.md](docs/memory/design-system-delaire.md) and [docs/memory/site-facts.md](docs/memory/site-facts.md) are authoritative. Where this brief describes tokens, components, pages or facts, treat it as historical, and rewrite it before any Nuxt port.
+>
 > **Revised 2026-08-13.** The prototype was redesigned to the Collection in the Wild language (fonts, palette, header, buttons, footer). This brief reflects the current design; `shared.css` and `docs/memory/design-system-citw.md` are the authoritative references if anything here drifts.
 
 ## Context

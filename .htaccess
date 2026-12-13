@@ -17,3 +17,11 @@
 
 # --- Default document --------------------------------------------------------
 DirectoryIndex index.html
+
+# --- Moved and hidden pages (December 2026) ----------------------------------
+# The Farmhouses page became Villas; old links and search results follow it.
+Redirect 301 /farmhouses.html /villas.html
+# Dining and Journal are hidden until the owner supplies confirmed content.
+# Temporary (302) so search engines keep the URLs for when they return.
+Redirect 302 /dining.html /
+Redirect 302 /journal.html /

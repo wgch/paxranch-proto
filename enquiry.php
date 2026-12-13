@@ -1,6 +1,6 @@
 <?php
 /**
- * Pax Ranch House — enquiry form handler
+ * Pax Ranch — enquiry form handler
  * Receives POST submissions from the booking and contact pages,
  * notifies staff and sends the guest an auto-reply, via the Resend API.
  *
@@ -111,7 +111,7 @@ $rows = [
     'Guests'    => $guests,
     'Arrival'   => $arrival,
     'Departure' => $departure,
-    'House'     => $house,
+    'Villa'     => $house,
     'Subject'   => $subject,
     'Source'    => $source,
 ];
@@ -134,7 +134,7 @@ $message_block = $message !== ''
     : '';
 
 $staff_html = '<div style="font-family:Georgia,serif;max-width:560px;margin:0 auto;color:#2b2620">'
-    . '<h2 style="font-weight:400;color:#33402f;border-bottom:1px solid #d8cdb7;padding-bottom:12px">New enquiry &mdash; Pax Ranch House</h2>'
+    . '<h2 style="font-weight:400;color:#33402f;border-bottom:1px solid #d8cdb7;padding-bottom:12px">New enquiry &mdash; Pax Ranch</h2>'
     . '<table style="width:100%;border-collapse:collapse;margin:16px 0">' . $detail_rows . '</table>'
     . $message_block
     . '<p style="font-size:12px;color:#7a716a;margin-top:20px">Reply directly to this email to respond to ' . esc($name) . '.</p>'
@@ -143,9 +143,9 @@ $staff_html = '<div style="font-family:Georgia,serif;max-width:560px;margin:0 au
 $first_name = esc(explode(' ', $name)[0]);
 $guest_html = '<div style="font-family:Georgia,serif;max-width:520px;margin:0 auto;color:#2b2620">'
     . '<h2 style="font-weight:400;color:#33402f">Thank you, ' . $first_name . '.</h2>'
-    . '<p style="font-size:15px;line-height:1.7">We have received your enquiry and a member of our small team will reply personally, usually within 24 hours.</p>'
+    . '<p style="font-size:15px;line-height:1.7">We have received your enquiry and will reply personally by email with availability and booking details.</p>'
     . '<p style="font-size:15px;line-height:1.7">In the meantime, we look forward to welcoming you to the quiet of the Rift Valley.</p>'
-    . '<p style="font-size:14px;color:#7a716a;margin-top:24px">&mdash; Pax Ranch House<br>Gilgil, Nakuru County, Kenya</p>'
+    . '<p style="font-size:14px;color:#7a716a;margin-top:24px">&mdash; Pax Ranch<br>Gilgil, Nakuru County, Kenya</p>'
     . '</div>';
 
 // ---- Resend API call helper -------------------------------------------------
@@ -184,7 +184,7 @@ function resend_send($api_key, $payload) {
 
 // ---- 1. Notify staff (reply-to = guest, so staff can reply directly) --------
 $staff_result = resend_send($RESEND_API_KEY, [
-    'from'     => 'Pax Ranch House <' . $ENQUIRY_FROM_EMAIL . '>',
+    'from'     => 'Pax Ranch <' . $ENQUIRY_FROM_EMAIL . '>',
     'to'       => [$STAFF_NOTIFY_EMAIL],
     'reply_to' => [$email],
     'subject'  => 'New enquiry from ' . $name . ($house !== '' ? ' — ' . $house : ''),
@@ -200,9 +200,9 @@ if (!$staff_result['ok']) {
 
 // ---- 2. Auto-reply to guest (non-fatal if it fails) -------------------------
 $guest_result = resend_send($RESEND_API_KEY, [
-    'from'    => 'Pax Ranch House <' . $ENQUIRY_FROM_EMAIL . '>',
+    'from'    => 'Pax Ranch <' . $ENQUIRY_FROM_EMAIL . '>',
     'to'      => [$email],
-    'subject' => 'We have received your enquiry — Pax Ranch House',
+    'subject' => 'We have received your enquiry — Pax Ranch',
     'html'    => $guest_html,
 ]);
 

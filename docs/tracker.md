@@ -5,7 +5,6 @@ _Last updated 2026-12-13._ Deployment is a manual upload through GoDaddy cPanel;
 ## Open
 
 ### Waiting on the owner
-- **Review the Delaire restyle + villa content locally** (branch `feat/delaire-villas`) before it is merged or uploaded.
 - **Villa photography.** There are no photos of either villa, a pool, interiors, horse riding or quad biking. Those sections use honest estate shots or are text-only, marked `TODO: commissioned photography`.
 - **Logo file.** The logo still reads "PAX RANCH HOUSE"; the brand is now "Pax Ranch". Kept by choice until a new file arrives.
 - **Unconfirmed contact details still shown:** `stays@paxranch.com`, Instagram/TikTok `@paxranchhouse`, and the Google Maps link. Confirm or correct.
@@ -14,17 +13,18 @@ _Last updated 2026-12-13._ Deployment is a manual upload through GoDaddy cPanel;
 - **Which site goes live long-term?** `paxranch-core` is the new booking platform. Whether this site stays as the marketing site is still the owner's call.
 
 ### Before the next upload
+- Build the zip from a commit, not from loose files. The script is `.qa/build-deploy-zip.sh <ref>` (not committed yet). It stores no Unix permissions, so the server applies its own defaults.
 - Run `node tests/content-check.mjs` and the permissions check in the memory note. Upload only the public files: the 8 pages, `shared.css`, `site.js`, `enquiry.js`, `enquiry.php`, `.htaccess`, `sitemap.xml`, `robots.txt`, `images/`, the favicons. Not `dining.html`, `journal.html`, `project-brief.md`, `docs/`, `tests/`, `.qa/`, `.claude/`.
 - `.htaccess` now has redirects (farmhouses → villas 301; dining/journal → home 302). Spot-check them on the live host after uploading; local preview ignores `.htaccess`.
-- `enquiry.php` changed (brand name, reply wording, "Villa" label). PHP isn't installed on this Mac, so it hasn't been linted. Lint it on the host or send one test enquiry after the upload.
 
 ### Other
+- Spot-check the redirects on the live host: `/farmhouses.html` → Villas, `/dining.html` and `/journal.html` → home. Not yet verified after the 2026-12-13 upload.
 - On the live host, missing files return HTTP 500 instead of 404. That hurts SEO. The fix is a working `ErrorDocument 404`, which needs checking against the server's configuration.
 - Unused files: `images/quote-band.jpg`, `images/logo/pax-badge.svg` and the old house photos (`house-cottage-*`, `house-main-1..5`). `house-main-exterior.jpg` is still used: it shows the stables. Remove them, or keep them deliberately.
-- The live `index.html` matches no git commit. After the next deploy, the live site should match a known commit.
 
 ## Done
-- **2026-12-13: Delaire restyle + owner-confirmed content** (branch `feat/delaire-villas`; PR pending owner review; **not deployed**).
+- **2026-12-13: enquiry form fixed on the live site.** The server had no complete `.env` next to `enquiry.php`, so every enquiry returned "Email service is not configured". The form had probably never sent an email before. The owner uploaded `.env` to `public_html` and confirmed a test enquiry works.
+- **2026-12-13: Delaire restyle + owner-confirmed content: DEPLOYED.** PR #14, merged. The owner uploaded the zip built from commit `3e8d07b`, so the live site now matches a known commit; later commits on the PR were docs only.
   - New design system.
   - "Pax Ranch" brand.
   - Farmhouses page → Villas.

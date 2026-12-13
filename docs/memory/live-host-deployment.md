@@ -5,10 +5,10 @@ metadata:
   node_type: memory
   type: project
   originSessionId: ca52226e-4a4f-43c3-8159-744a6ebb4d0c
-  modified: 2026-09-28T08:13:53.787Z
+  modified: 2026-12-13T12:38:02.886Z
 ---
 
-**Live host:** paxranch.com is Apache on GoDaddy shared hosting, behind a bot-protection JavaScript challenge (page title "One moment, please…"). Nothing in the repo deploys — uploads are manual via cPanel. As of 2026-09-28 the live site is still the **pre-redesign** version (none of PRs #1–#10 is deployed), and the live `index.html` matched no git commit. Open pre-deploy blockers live in `docs/tracker.md`, not here. See [[design-system-citw]] for what the redesign contains.
+**Live host:** paxranch.com is Apache on GoDaddy shared hosting, behind a bot-protection JavaScript challenge (page title "One moment, please…"). Production uploads are manual via cPanel. Separately, a **Vercel GitHub integration** (project `gichuwil/paxranch-proto`) builds a preview deployment for every PR. vercel[bot] comments on each PR with a link, first seen on PR #14, 2026-12-13. Those previews are a convenient way to show the owner a branch. They are not paxranch.com, and Vercel ignores `.htaccess` (redirects) and doesn't run `enquiry.php`. As of 2026-09-28 the live site is still the **pre-redesign** version (none of PRs #1–#10 is deployed), and the live `index.html` matched no git commit. Open pre-deploy blockers live in `docs/tracker.md`, not here. See [[design-system-citw]] for what the redesign contains.
 
 **Footgun — Apache 403s any file that isn't world-readable.** On 2026-09-27 `booking.html`, `contact.html` and `project-brief.md` returned 403; all three were mode 600 in the local copy while every 644 file served fine. The owner reset permissions in cPanel on 2026-09-28 and both pages were verified live in a real browser — so owner-only permissions surviving the upload is the working explanation (never seen on the server directly).
 - Before any upload this must print nothing: `find . \( -path ./.git -o -path ./.qa -o -name .env \) -prune -o \( -type d -not -perm -o+rx -o -type f -not -perm -o+r \) -print` (local `images/` was 700 with 41 photos at 600 until 2026-09-27 — it would have 403'd every image).

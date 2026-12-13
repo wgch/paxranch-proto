@@ -1,30 +1,47 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Make an Enquiry — Pax Ranch</title>
+<title>Enquire About Villa Caritas or Villa Gaudium | Pax Ranch</title>
 <meta name="description" content="Enquire to stay at Pax Ranch in Gilgil, Kenya: choose Villa Caritas or Villa Gaudium and we will reply by email with availability and booking details.">
 <link rel="canonical" href="https://paxranch.com/enquiry.html">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1f2a3f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pax Ranch">
-<meta property="og:title" content="Make an Enquiry — Pax Ranch">
+<meta property="og:title" content="Enquire About Villa Caritas or Villa Gaudium | Pax Ranch">
 <meta property="og:description" content="Choose your villa and tell us about your stay. We reply by email.">
 <meta property="og:url" content="https://paxranch.com/enquiry.html">
-<meta property="og:image" content="https://paxranch.com/images/hero-booking.jpg">
+<meta property="og:image" content="https://paxranch.com/images/opt/og-estate.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aerial view of the Pax Ranch estate">
 <meta property="og:locale" content="en_KE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enquire About Villa Caritas or Villa Gaudium | Pax Ranch">
+<meta name="twitter:description" content="Choose your villa and tell us about your stay. We reply by email.">
+<meta name="twitter:image" content="https://paxranch.com/images/opt/og-estate.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="images/logo/pax-ranch-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://paxranch.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Make an Enquiry", "item": "https://paxranch.com/enquiry.html" }
+  ]
+}
+</script>
 </head><body class="enq-body">
 
 <div class="enq-wrap">
   <main class="enq-panel">
     <div class="enq-top">
-      <a href="index.html" class="mini-logo" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch"></a>
-      <a href="index.html" class="back">Back to Site</a>
+      <a href="/" class="mini-logo" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch" width="47" height="60"></a>
+      <a href="/" class="back">Back to Site</a>
     </div>
 
     <h1 class="enq-title">Guest Enquiry</h1>
@@ -90,7 +107,10 @@
     </div>
   </main>
 
-  <div class="enq-photo" role="img" aria-label="The Pax Ranch entrance gate" style="background-image:url('images/hero-booking.jpg')"></div>
+  <picture>
+    <source media="(max-width: 900px)" srcset="images/opt/hero-booking-900.jpg">
+    <img class="enq-photo" src="images/opt/hero-booking-1600.jpg" alt="The Pax Ranch entrance gate" width="1600" height="1067">
+  </picture>
 </div>
 
 <script>
@@ -99,7 +119,7 @@
   var err=document.getElementById('stepError');
   var chosen=document.getElementById('chosenProp'),houseField=document.getElementById('houseField');
 
-  // Preselect from ?house=caritas|gaudium|either (deep links from the villas page).
+  // Preselect from ?house=caritas|gaudium|either (deep links from the villa pages).
   // Only known keys are honoured, so a tampered query string can't inject a value.
   var map={caritas:'Villa Caritas',gaudium:'Villa Gaudium',either:'Either villa'};
   var q=new URLSearchParams(location.search).get('house');

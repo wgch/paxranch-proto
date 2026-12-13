@@ -1,33 +1,58 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Villas — Pax Ranch</title>
-<meta name="description" content="Villa Caritas and Villa Gaudium at Pax Ranch, Gilgil: five bedrooms each, an en-suite master bedroom, a private pool and a fireplace. USD 1,000 per villa per night.">
+<title>Five-Bedroom Villas with Private Pools, Gilgil | Pax Ranch</title>
+<meta name="description" content="Villa Caritas and Villa Gaudium at Pax Ranch, Gilgil: five bedrooms, an en-suite master, a private pool and a fireplace. USD 1,000 per villa per night.">
 <link rel="canonical" href="https://paxranch.com/villas.html">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1f2a3f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pax Ranch">
-<meta property="og:title" content="The Villas — Pax Ranch">
+<meta property="og:title" content="Five-Bedroom Villas with Private Pools, Gilgil | Pax Ranch">
 <meta property="og:description" content="Villa Caritas and Villa Gaudium: five bedrooms each, an en-suite master bedroom, a private pool and a fireplace.">
 <meta property="og:url" content="https://paxranch.com/villas.html">
-<meta property="og:image" content="https://paxranch.com/images/gallery/gallery-24.jpg">
+<meta property="og:image" content="https://paxranch.com/images/opt/og-estate.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aerial view of the Pax Ranch estate">
 <meta property="og:locale" content="en_KE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Villas — Pax Ranch">
+<meta name="twitter:title" content="Five-Bedroom Villas with Private Pools, Gilgil | Pax Ranch">
 <meta name="twitter:description" content="Villa Caritas and Villa Gaudium: five bedrooms each, an en-suite master bedroom, a private pool and a fireplace.">
-<meta name="twitter:image" content="https://paxranch.com/images/gallery/gallery-24.jpg">
+<meta name="twitter:image" content="https://paxranch.com/images/opt/og-estate.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="images/logo/pax-ranch-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ItemList",
+      "name": "Villas at Pax Ranch",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "url": "https://paxranch.com/villa-caritas.html", "name": "Villa Caritas" },
+        { "@type": "ListItem", "position": 2, "url": "https://paxranch.com/villa-gaudium.html", "name": "Villa Gaudium" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://paxranch.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Villas", "item": "https://paxranch.com/villas.html" }
+      ]
+    }
+  ]
+}
+</script>
 </head><body>
 
 <header class="site-head" id="nav">
   <div class="head-row">
     <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="mt-label">Menu</span></button>
-    <a href="index.html" class="brand" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch"></a>
+    <a href="/" class="brand" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch" width="50" height="64"></a>
     <a href="enquiry.html" class="btn head-cta">Enquire</a>
   </div>
   <nav class="head-nav" aria-label="Main">
@@ -43,12 +68,13 @@
   <div class="mo-inner">
     <button class="mo-close" id="menuClose"><span class="x" aria-hidden="true"></span> Close</button>
     <ul class="mo-primary">
-      <li><a href="index.html">Home</a></li>
+      <li><a href="/">Home</a></li>
       <li><a href="the-estate.html">The Estate</a></li>
       <li><button class="mo-sub-toggle" data-sub="villaSub" aria-expanded="false">Villas <span class="chev" aria-hidden="true">›</span></button>
         <ul class="mo-sub" id="villaSub" hidden>
-          <li><a href="villas.html#caritas">Villa Caritas</a></li>
-          <li><a href="villas.html#gaudium">Villa Gaudium</a></li>
+          <li><a href="villas.html">All villas</a></li>
+          <li><a href="villa-caritas.html">Villa Caritas</a></li>
+          <li><a href="villa-gaudium.html">Villa Gaudium</a></li>
           <li><a href="villas.html#coming-soon">Coming in 2027</a></li>
         </ul>
       </li>
@@ -64,12 +90,15 @@
 </div>
 
 <main>
-<!-- TODO: replace with commissioned villa photography (no villa, pool or interior photos exist yet) -->
 <section class="hero short">
-  <div class="bg" style="background-image:url('images/gallery/gallery-24.jpg')"></div>
+  <!-- TODO: replace with commissioned villa photography (no villa, pool or interior photos exist yet) -->
+  <picture>
+    <source media="(max-width: 860px)" srcset="images/opt/gallery-24-900.jpg">
+    <img class="bg" src="images/opt/gallery-24-1600.jpg" alt="Aerial view of the Pax Ranch estate" width="1400" height="788" fetchpriority="high">
+  </picture>
   <div class="inner">
     <span class="label">The Villas</span>
-    <h1>Two villas, each your own</h1>
+    <h1>Five-bedroom villas in Gilgil</h1>
   </div>
 </section>
 
@@ -88,23 +117,26 @@
 
 <hr class="rule">
 
-<section class="section" id="caritas">
-  <div class="villa reveal">
-    <span class="label">Five bedrooms · Private pool</span>
-    <h2>Villa Caritas</h2>
-    <p>An en-suite master bedroom and a fireplace for the evenings. USD 1,000 per night for the villa.</p>
-    <a href="enquiry.html?house=caritas" class="btn">Enquire about Villa Caritas</a>
-  </div>
-</section>
-
-<hr class="rule">
-
-<section class="section" id="gaudium">
-  <div class="villa reveal">
-    <span class="label">Five bedrooms · Private pool</span>
-    <h2>Villa Gaudium</h2>
-    <p>An en-suite master bedroom and a fireplace for the evenings. USD 1,000 per night for the villa.</p>
-    <a href="enquiry.html?house=gaudium" class="btn">Enquire about Villa Gaudium</a>
+<section class="section">
+  <div class="villa-cards">
+    <article class="villa-card reveal" id="caritas">
+      <span class="label">Five bedrooms · Private pool</span>
+      <h2><a href="villa-caritas.html">Villa Caritas</a></h2>
+      <p>Named for the Latin word for love. An en-suite master bedroom and a fireplace for the evenings. USD 1,000 per night for the villa.</p>
+      <div class="actions">
+        <a href="villa-caritas.html" class="btn">View Villa Caritas</a>
+        <a href="enquiry.html?house=caritas" class="text-link" style="align-self:center">Enquire</a>
+      </div>
+    </article>
+    <article class="villa-card reveal" id="gaudium">
+      <span class="label">Five bedrooms · Private pool</span>
+      <h2><a href="villa-gaudium.html">Villa Gaudium</a></h2>
+      <p>Named for the Latin word for joy. An en-suite master bedroom and a fireplace for the evenings. USD 1,000 per night for the villa.</p>
+      <div class="actions">
+        <a href="villa-gaudium.html" class="btn">View Villa Gaudium</a>
+        <a href="enquiry.html?house=gaudium" class="text-link" style="align-self:center">Enquire</a>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -119,7 +151,7 @@
 <section class="section">
   <div class="narrow reveal">
     <span class="label">Rates &amp; Enquiries</span>
-    <h2>Plan your stay</h2>
+    <h2>Booking a villa</h2>
     <p>Send us your dates and we will reply by email with availability and booking details. We accept payment in Kenyan shillings or US dollars.</p>
     <a href="booking.html" class="btn solid">Rates &amp; Enquiries</a>
   </div>
@@ -127,10 +159,12 @@
 </main>
 
 <footer class="site-foot">
-  <a href="index.html" class="foot-logo" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch"></a>
+  <a href="/" class="foot-logo" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch" width="56" height="72"></a>
   <nav class="foot-nav" aria-label="Footer">
     <a href="the-estate.html">The Estate</a>
     <a href="villas.html">Villas</a>
+    <a href="villa-caritas.html">Villa Caritas</a>
+    <a href="villa-gaudium.html">Villa Gaudium</a>
     <a href="experiences.html">Experiences</a>
     <a href="gallery.html">Gallery</a>
     <a href="booking.html">Rates &amp; Enquiries</a>

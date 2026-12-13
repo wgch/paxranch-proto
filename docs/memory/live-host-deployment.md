@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: ca52226e-4a4f-43c3-8159-744a6ebb4d0c
-  modified: 2026-12-13T13:11:08.222Z
+  modified: 2026-12-13T13:51:14.056Z
 ---
 
 **Live host:** paxranch.com is Apache on GoDaddy shared hosting, behind a bot-protection JavaScript challenge (page title "One moment, please…"). Production uploads are manual via cPanel. **Since 2026-12-13 the live site matches commit `3e8d07b`** (the Delaire redesign, PR #14). It was built with `.qa/build-deploy-zip.sh`, which uses `git archive`: the zip stores no Unix permissions, so extraction applies the server's defaults and the 600-permissions 403 can't recur. The May 2026 `paxranch-proto.zip` was the likely source of that 403.
@@ -15,6 +15,10 @@ metadata:
 **Footgun — Apache 403s any file that isn't world-readable.** On 2026-09-27 `booking.html`, `contact.html` and `project-brief.md` returned 403; all three were mode 600 in the local copy while every 644 file served fine. The owner reset permissions in cPanel on 2026-09-28 and both pages were verified live in a real browser — so owner-only permissions surviving the upload is the working explanation (never seen on the server directly).
 - Before any upload this must print nothing: `find . \( -path ./.git -o -path ./.qa -o -name .env \) -prune -o \( -type d -not -perm -o+rx -o -type f -not -perm -o+r \) -print` (local `images/` was 700 with 41 photos at 600 until 2026-09-27 — it would have 403'd every image).
 - Never upload internal files: `project-brief.md` (deleted from the server 2026-09-28), `docs/`, `.qa/`, `.claude/`, `.vercel/`, `images/gallery.zip`.
+
+**Canonical-host redirects (added 2026-12-13, unverified live until the SEO release is uploaded):** before then, `http://` and `www.` both served the full site with 200 (one paced request each). `.htaccess` now 301s both to `https://paxranch.com`, and `/index.html` to `/`. The rule relies on `%{HTTPS}`, which is safe only while Apache answers directly. If a proxy or CDN is ever put in front, it will loop. `ErrorDocument 404 /404.html` must be a local path; a full URL makes Apache return a 302. `404.html` uses root-relative URLs because it's served at any path.
+
+**Google listing:** the footer's Maps link resolves to a Google place named "Pax Ranch House" at -0.48877, 36.35283. The JSON-LD geo (-0.5006, 36.3206) is about 3.8 km away. Don't "fix" the geo without the owner confirming the pin.
 
 **Host behaviour:** a missing file returns **500, not 404**. So a 500 on a file you expect to exist means "not uploaded". `enquiry.php` is live: a GET returns `{"ok":false,"error":"Method not allowed"}` (405) before touching `.env` or sending anything — a safe liveness check. Don't test by submitting a form: that sends a real email.
 

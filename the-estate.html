@@ -1,33 +1,46 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Estate — Pax Ranch</title>
-<meta name="description" content="Pax Ranch is a 30-acre estate in Gilgil, Kenya: serene, unhurried, with the horse as its emblem and a herd of Ankole cattle.">
+<title>A 30-Acre Estate in Gilgil, Nakuru County | Pax Ranch</title>
+<meta name="description" content="Pax Ranch is a 30-acre estate in Gilgil, Kenya: serene and unhurried, with two private villas, the horse as its emblem and a herd of Ankole cattle.">
 <link rel="canonical" href="https://paxranch.com/the-estate.html">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1f2a3f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pax Ranch">
-<meta property="og:title" content="The Estate — Pax Ranch">
-<meta property="og:description" content="A 30-acre estate in Gilgil, Kenya: serene, unhurried, with the horse as its emblem.">
+<meta property="og:title" content="A 30-Acre Estate in Gilgil, Nakuru County | Pax Ranch">
+<meta property="og:description" content="A 30-acre estate in Gilgil, Kenya: serene, unhurried, with two private villas and the horse as its emblem.">
 <meta property="og:url" content="https://paxranch.com/the-estate.html">
-<meta property="og:image" content="https://paxranch.com/images/hero-estate.jpg">
+<meta property="og:image" content="https://paxranch.com/images/opt/og-landscape.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open lawn and wooded hills at Pax Ranch">
 <meta property="og:locale" content="en_KE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Estate — Pax Ranch">
-<meta name="twitter:description" content="A 30-acre estate in Gilgil, Kenya: serene, unhurried, with the horse as its emblem.">
-<meta name="twitter:image" content="https://paxranch.com/images/hero-estate.jpg">
+<meta name="twitter:title" content="A 30-Acre Estate in Gilgil, Nakuru County | Pax Ranch">
+<meta name="twitter:description" content="A 30-acre estate in Gilgil, Kenya: serene, unhurried, with two private villas and the horse as its emblem.">
+<meta name="twitter:image" content="https://paxranch.com/images/opt/og-landscape.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="images/logo/pax-ranch-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://paxranch.com/" },
+    { "@type": "ListItem", "position": 2, "name": "The Estate", "item": "https://paxranch.com/the-estate.html" }
+  ]
+}
+</script>
 </head><body>
 
 <header class="site-head" id="nav">
   <div class="head-row">
     <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="mt-label">Menu</span></button>
-    <a href="index.html" class="brand" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch"></a>
+    <a href="/" class="brand" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch" width="50" height="64"></a>
     <a href="enquiry.html" class="btn head-cta">Enquire</a>
   </div>
   <nav class="head-nav" aria-label="Main">
@@ -43,12 +56,13 @@
   <div class="mo-inner">
     <button class="mo-close" id="menuClose"><span class="x" aria-hidden="true"></span> Close</button>
     <ul class="mo-primary">
-      <li><a href="index.html">Home</a></li>
+      <li><a href="/">Home</a></li>
       <li><a href="the-estate.html">The Estate</a></li>
       <li><button class="mo-sub-toggle" data-sub="villaSub" aria-expanded="false">Villas <span class="chev" aria-hidden="true">›</span></button>
         <ul class="mo-sub" id="villaSub" hidden>
-          <li><a href="villas.html#caritas">Villa Caritas</a></li>
-          <li><a href="villas.html#gaudium">Villa Gaudium</a></li>
+          <li><a href="villas.html">All villas</a></li>
+          <li><a href="villa-caritas.html">Villa Caritas</a></li>
+          <li><a href="villa-gaudium.html">Villa Gaudium</a></li>
           <li><a href="villas.html#coming-soon">Coming in 2027</a></li>
         </ul>
       </li>
@@ -65,7 +79,10 @@
 
 <main>
 <section class="hero short">
-  <div class="bg" style="background-image:url('images/hero-estate.jpg')"></div>
+  <picture>
+    <source media="(max-width: 860px)" srcset="images/opt/gallery-03-900.jpg">
+    <img class="bg" src="images/opt/gallery-03-1600.jpg" alt="Open lawn and hills beyond a wooden fence at Pax Ranch" width="1400" height="933" fetchpriority="high">
+  </picture>
   <div class="inner">
     <span class="label">The Estate</span>
     <h1>Thirty acres in Gilgil</h1>
@@ -82,7 +99,7 @@
 
 <section class="section">
   <div class="feature reveal">
-    <div class="media"><img src="images/gallery/gallery-06.jpg" alt="The Pax Ranch entrance gate and sign" loading="lazy"></div>
+    <div class="media"><img src="images/opt/gallery-06-1200.jpg" alt="The Pax Ranch entrance gate and sign" width="1200" height="800" loading="lazy"></div>
     <div class="copy">
       <span class="label">The Horse</span>
       <h2>Our emblem, from the gate onwards.</h2>
@@ -95,13 +112,24 @@
 
 <section class="section">
   <div class="feature flip reveal">
-    <div class="media"><img src="images/estate-farm.jpg" alt="An Ankole bull with long curved horns" loading="lazy"></div>
+    <div class="media"><img src="images/opt/estate-farm-1200.jpg" alt="An Ankole bull with long curved horns" width="1200" height="800" loading="lazy"></div>
     <div class="copy">
       <span class="label">The Herd</span>
       <h2>Ankole cattle</h2>
       <p>The estate keeps a herd of Ankole cattle, known for their long, curved horns. They are part of everyday life at Pax Ranch.</p>
       <a href="experiences.html" class="btn">See Experiences</a>
     </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="section">
+  <div class="narrow reveal">
+    <span class="label">Where to Stay</span>
+    <h2>Two private villas</h2>
+    <p><a href="villa-caritas.html" class="text-link">Villa Caritas</a> and <a href="villa-gaudium.html" class="text-link">Villa Gaudium</a> each have five bedrooms, an en-suite master bedroom, a private pool and a fireplace.</p>
+    <a href="villas.html" class="btn">Discover the Villas</a>
   </div>
 </section>
 
@@ -116,10 +144,12 @@
 </main>
 
 <footer class="site-foot">
-  <a href="index.html" class="foot-logo" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch"></a>
+  <a href="/" class="foot-logo" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch" width="56" height="72"></a>
   <nav class="foot-nav" aria-label="Footer">
     <a href="the-estate.html">The Estate</a>
     <a href="villas.html">Villas</a>
+    <a href="villa-caritas.html">Villa Caritas</a>
+    <a href="villa-gaudium.html">Villa Gaudium</a>
     <a href="experiences.html">Experiences</a>
     <a href="gallery.html">Gallery</a>
     <a href="booking.html">Rates &amp; Enquiries</a>

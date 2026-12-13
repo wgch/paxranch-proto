@@ -38,6 +38,7 @@ const BANNED = [
   [/walking safari|day excursion|Lake Nakuru|Aberdare|Elmenteita|massage|yoga/i, 'unconfirmed experience'],
   [/Guest Journal, 2025/i, 'invented testimonial'],
   [/nl-form|newsletter/i, 'newsletter form with no backend'],
+  [/pax-logo-transparent-500\.png|paxranch-logo\.png|pax-logo-\d+\.png|pax-badge\.svg/, 'old logo file (lettering reads "PAX RANCH HOUSE"); use images/logo/pax-ranch-logo.svg'],
 ];
 for (const [f, src] of Object.entries(files)) {
   for (const [re, why] of BANNED) {
@@ -71,6 +72,16 @@ const REQUIRED = {
 for (const [f, needles] of Object.entries(REQUIRED)) {
   const src = (files[f] || '').toLowerCase();
   for (const n of needles) if (!src.includes(n.toLowerCase())) fail(`${f}: missing confirmed fact "${n}"`);
+}
+
+// 3b. Every public page shows the owner-approved logo (v2, 2026-12-13) and its SVG favicon.
+for (const f of PUBLIC) {
+  const src = files[f] || '';
+  if (!src.includes('images/logo/pax-ranch-logo.svg')) fail(`${f}: does not use the approved logo images/logo/pax-ranch-logo.svg`);
+  if (!src.includes('images/logo/pax-ranch-favicon.svg')) fail(`${f}: missing the SVG favicon link`);
+  for (const m of src.matchAll(/<img[^>]*pax-ranch-logo\.svg[^>]*>/g)) {
+    if (!/alt="Pax Ranch"/.test(m[0])) fail(`${f}: logo <img> must have alt="Pax Ranch"`);
+  }
 }
 
 // 4. The enquiry page's ?house= keys must each match a real radio option, or deep links silently preselect nothing.

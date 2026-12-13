@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: ca52226e-4a4f-43c3-8159-744a6ebb4d0c
-  modified: 2026-12-13T12:48:17.891Z
+  modified: 2026-12-13T13:29:17.912Z
 ---
 
 **Since 2026-12-13 the site mirrors delaire.co.za as it is today** (owner request), replacing the Collection-in-the-Wild design of Aug 2026 (ornamental framed buttons, ivory/camel palette, logo plate — all gone). `shared.css` is the authority; its header comment records the values.
@@ -21,6 +21,6 @@ metadata:
 
 **Photo audit (what images really show — don't caption them otherwise):** `estate-farm.jpg`, `home-ranch.jpg`, gallery-21/22 = **Ankole cattle**; `house-main-exterior.jpg`, `hero-home.jpg`, gallery-01/10 = the **stables** (horse emblem on gable), not a house; gallery-05..08, `hero-booking.jpg` = entrance gate + PAX sign; `experience-farm.jpg`, gallery-19/20 = **sheep** (not confirmed — don't feature); gallery-24..27 = estate aerials. **There are no photos of either villa, a pool, interiors, horse riding or quad biking** — villa sections are text-led and the gaps carry `<!-- TODO: commissioned photography -->`.
 
-**Logo:** the PNG still reads "PAX RANCH HOUSE". Owner decision 2026-12-13: the logo will read **"PAX RANCH"** (shield + horse + water, "HOUSE" dropped). The Pax Ranch Core design session is redrawing it and will show the owner a side-by-side first. Until the approved file arrives (PaxRanch Core will send its path), keep the current PNG and never edit its lettering yourself. A redrawn horse was rejected in Aug 2026. When it arrives, swap `images/logo/pax-logo-transparent-500.png` in the header, footer and enquiry mini-header, then rebuild the deploy zip. Text uses "Pax Ranch" everywhere (enforced by `tests/content-check.mjs`).
+**Logo (v2, owner-approved 2026-12-13):** `images/logo/pax-ranch-logo.svg` (framed) reads "PAX RANCH", with "HOUSE" removed. The Pax Ranch Core design session traced it from the original PNG's pixels. Source of truth is `paxranch-core` `docs/design/brand/` (copied here, not linked). The repo also holds the `-stacked`, `-horizontal`, `-mark` and `-favicon` variants. It's used in the header, footer and enquiry mini-header with `alt="Pax Ranch"`, and `pax-ranch-favicon.svg` is the SVG favicon. `apple-touch-icon.png` is a 180px export of that favicon with 14% padding (`.qa/logo-sheet.mjs`, exported with Chromium; no ImageMagick on this Mac). `tests/content-check.mjs` fails if an old logo file (`pax-logo-*.png`, `paxranch-logo.png`, `pax-badge.svg`) is referenced again. `favicon.ico` is still the old art; modern browsers prefer the SVG. Never edit or redraw a brand mark here. Changes come from the design session with owner approval (a freehand horse was rejected in Aug 2026).
 
 See [[site-facts]] for what the copy may say, [[live-host-deployment]] for shipping.

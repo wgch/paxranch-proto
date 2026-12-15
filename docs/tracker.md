@@ -6,7 +6,8 @@ _Last updated 2026-12-13._ Deployment is a manual upload through GoDaddy cPanel;
 
 ### Waiting on the owner
 - **Villa photography.** There are no photos of either villa, a pool, interiors, horse riding or quad biking. Those sections use honest estate shots or are text-only, marked `TODO: commissioned photography`.
-- **Logo file.** The logo still reads "PAX RANCH HOUSE"; the brand is now "Pax Ranch". Kept by choice until a new file arrives.
+- **New logo (v2, "PAX RANCH") awaiting owner preview.** It's on branch `feat/pax-ranch-logo` and not yet uploaded. The live site still shows the "PAX RANCH HOUSE" logo until this zip goes up.
+- `favicon.ico` still has the old art, though modern browsers use the new SVG favicon. Regenerate the `.ico` when a tool is available. The old logo PNGs in `images/logo/` are now unused.
 - **Unconfirmed contact details still shown:** `stays@paxranch.com`, Instagram/TikTok `@paxranchhouse`, and the Google Maps link. Confirm or correct.
 - **Exclusive Use:** the owner confirmed it is bookable (no price), but the user chose to leave it off the site for now. Revisit.
 - **Dining and Journal** are hidden until real content exists. Their files still hold old claims (private chef, Boran cattle and so on) and must not be uploaded.

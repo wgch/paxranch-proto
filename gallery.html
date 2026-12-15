@@ -1,31 +1,44 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gallery — Pax Ranch</title>
-<meta name="description" content="A photo gallery of Pax Ranch, a 30-acre estate in Gilgil, Kenya: the entrance, the stables, the Ankole cattle and the Gilgil light.">
+<title>Photos of Pax Ranch, a 30-Acre Estate in Gilgil, Kenya</title>
+<meta name="description" content="Photos of Pax Ranch, a 30-acre estate in Gilgil, Kenya: the entrance gate, the stables with the horse emblem, the Ankole herd and views across the estate.">
 <link rel="canonical" href="https://paxranch.com/gallery.html">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1f2a3f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pax Ranch">
-<meta property="og:title" content="Gallery — Pax Ranch">
-<meta property="og:description" content="A photo gallery of Pax Ranch, a 30-acre estate in Gilgil, Kenya.">
+<meta property="og:title" content="Photos of Pax Ranch, a 30-Acre Estate in Gilgil, Kenya">
+<meta property="og:description" content="The entrance gate, the stables, the Ankole herd and views across the Pax Ranch estate in Gilgil.">
 <meta property="og:url" content="https://paxranch.com/gallery.html">
-<meta property="og:image" content="https://paxranch.com/images/gallery/gallery-01.jpg">
+<meta property="og:image" content="https://paxranch.com/images/opt/og-landscape.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open lawn and wooded hills at Pax Ranch">
 <meta property="og:locale" content="en_KE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gallery — Pax Ranch">
-<meta name="twitter:description" content="A photo gallery of Pax Ranch, a 30-acre estate in Gilgil, Kenya.">
-<meta name="twitter:image" content="https://paxranch.com/images/gallery/gallery-01.jpg">
+<meta name="twitter:title" content="Photos of Pax Ranch, a 30-Acre Estate in Gilgil, Kenya">
+<meta name="twitter:description" content="The entrance gate, the stables, the Ankole herd and views across the Pax Ranch estate in Gilgil.">
+<meta name="twitter:image" content="https://paxranch.com/images/opt/og-landscape.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="images/logo/pax-ranch-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://paxranch.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Gallery", "item": "https://paxranch.com/gallery.html" }
+  ]
+}
+</script>
 <style>
   .gallery-grid{column-count:3;column-gap:14px;max-width:1300px;margin:0 auto}
   .gallery-grid figure{break-inside:avoid;margin:0 0 14px;overflow:hidden;cursor:pointer;background:var(--paper)}
-  .gallery-grid img{width:100%;display:block;transition:transform 1.4s ease}
+  .gallery-grid img{width:100%;height:auto;display:block;transition:transform 1.4s ease}
   .gallery-grid figure:hover img{transform:scale(1.04)}
   @media(max-width:900px){.gallery-grid{column-count:2;column-gap:10px}.gallery-grid figure{margin-bottom:10px}}
   @media(max-width:560px){.gallery-grid{column-count:1}}
@@ -47,7 +60,7 @@
 <header class="site-head" id="nav">
   <div class="head-row">
     <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="mt-label">Menu</span></button>
-    <a href="index.html" class="brand" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch"></a>
+    <a href="/" class="brand" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch" width="50" height="64"></a>
     <a href="enquiry.html" class="btn head-cta">Enquire</a>
   </div>
   <nav class="head-nav" aria-label="Main">
@@ -63,12 +76,13 @@
   <div class="mo-inner">
     <button class="mo-close" id="menuClose"><span class="x" aria-hidden="true"></span> Close</button>
     <ul class="mo-primary">
-      <li><a href="index.html">Home</a></li>
+      <li><a href="/">Home</a></li>
       <li><a href="the-estate.html">The Estate</a></li>
       <li><button class="mo-sub-toggle" data-sub="villaSub" aria-expanded="false">Villas <span class="chev" aria-hidden="true">›</span></button>
         <ul class="mo-sub" id="villaSub" hidden>
-          <li><a href="villas.html#caritas">Villa Caritas</a></li>
-          <li><a href="villas.html#gaudium">Villa Gaudium</a></li>
+          <li><a href="villas.html">All villas</a></li>
+          <li><a href="villa-caritas.html">Villa Caritas</a></li>
+          <li><a href="villa-gaudium.html">Villa Gaudium</a></li>
           <li><a href="villas.html#coming-soon">Coming in 2027</a></li>
         </ul>
       </li>
@@ -85,7 +99,10 @@
 
 <main>
 <section class="hero short">
-  <div class="bg" style="background-image:url('images/gallery/gallery-14.jpg')"></div>
+  <picture>
+    <source media="(max-width: 860px)" srcset="images/opt/gallery-14-900.jpg">
+    <img class="bg" src="images/opt/gallery-14-1600.jpg" alt="Open lawn and wooded hills at Pax Ranch" width="1400" height="933" fetchpriority="high">
+  </picture>
   <div class="inner">
     <span class="label">Gallery</span>
     <h1>The estate, in pictures</h1>
@@ -96,7 +113,36 @@
   <div class="intro reveal" style="margin-bottom:60px">
     <p>The entrance, the stables, the Ankole herd and the Gilgil light: a closer look at Pax Ranch.</p>
   </div>
-  <div class="gallery-grid reveal" id="grid"></div>
+  <!-- Full-size photo for the viewer is in data-full; thumbnails are 720px on the long edge. -->
+  <div class="gallery-grid" id="grid">
+    <figure data-full="images/gallery/gallery-01.jpg"><img src="images/gallery/thumbs/gallery-01.jpg" width="480" height="720" alt="The stables, with the horse emblem on the gable" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-02.jpg"><img src="images/gallery/thumbs/gallery-02.jpg" width="720" height="480" alt="A building on the estate seen through acacia branches" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-03.jpg"><img src="images/gallery/thumbs/gallery-03.jpg" width="720" height="480" alt="Open lawn and hills beyond a wooden fence" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-04.jpg"><img src="images/gallery/thumbs/gallery-04.jpg" width="720" height="480" alt="A red barn door with a wagon wheel" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-05.jpg"><img src="images/gallery/thumbs/gallery-05.jpg" width="720" height="480" alt="The entrance gate and the Pax Ranch sign" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-06.jpg"><img src="images/gallery/thumbs/gallery-06.jpg" width="720" height="480" alt="The Pax Ranch sign beside the entrance gate" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-07.jpg"><img src="images/gallery/thumbs/gallery-07.jpg" width="720" height="480" alt="A signpost pointing to the stables" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-08.jpg"><img src="images/gallery/thumbs/gallery-08.jpg" width="480" height="720" alt="The Pax Ranch sign with the horse emblem" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-09.jpg"><img src="images/gallery/thumbs/gallery-09.jpg" width="480" height="720" alt="A signpost to the stables among flowers" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-10.jpg"><img src="images/gallery/thumbs/gallery-10.jpg" width="720" height="480" alt="The stables across the lawn" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-11.jpg"><img src="images/gallery/thumbs/gallery-11.jpg" width="720" height="480" alt="A driveway leading to the estate buildings" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-12.jpg"><img src="images/gallery/thumbs/gallery-12.jpg" width="480" height="720" alt="Leaf shadows on a wooden door" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-13.jpg"><img src="images/gallery/thumbs/gallery-13.jpg" width="720" height="480" alt="A shaded yard on the estate" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-14.jpg"><img src="images/gallery/thumbs/gallery-14.jpg" width="720" height="480" alt="Open lawn and wooded hills" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-15.jpg"><img src="images/gallery/thumbs/gallery-15.jpg" width="720" height="480" alt="A lantern beside a red roof" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-16.jpg"><img src="images/gallery/thumbs/gallery-16.jpg" width="480" height="720" alt="A lantern beside a red roof, close up" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-17.jpg"><img src="images/gallery/thumbs/gallery-17.jpg" width="720" height="480" alt="A tree-lined road through the estate" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-18.jpg"><img src="images/gallery/thumbs/gallery-18.jpg" width="480" height="720" alt="Trees and a sign near the entrance" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-19.jpg"><img src="images/gallery/thumbs/gallery-19.jpg" width="720" height="480" alt="Sheep crossing a yard" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-20.jpg"><img src="images/gallery/thumbs/gallery-20.jpg" width="720" height="480" alt="Sheep, close up" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-21.jpg"><img src="images/gallery/thumbs/gallery-21.jpg" width="720" height="480" alt="A herd of Ankole cattle among the trees" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-22.jpg"><img src="images/gallery/thumbs/gallery-22.jpg" width="720" height="480" alt="An Ankole bull with long curved horns" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-23.jpg"><img src="images/gallery/thumbs/gallery-23.jpg" width="480" height="720" alt="A wooded hillside" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-24.jpg"><img src="images/gallery/thumbs/gallery-24.jpg" width="720" height="405" alt="Aerial view of the estate buildings and grounds" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-25.jpg"><img src="images/gallery/thumbs/gallery-25.jpg" width="720" height="405" alt="Aerial view of the estate with a round paddock" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-26.jpg"><img src="images/gallery/thumbs/gallery-26.jpg" width="720" height="480" alt="Aerial view of the estate grounds" loading="lazy" decoding="async"></figure>
+    <figure data-full="images/gallery/gallery-27.jpg"><img src="images/gallery/thumbs/gallery-27.jpg" width="720" height="480" alt="Aerial view of a road through the estate" loading="lazy" decoding="async"></figure>
+  </div>
 </section>
 </main>
 
@@ -109,10 +155,12 @@
 </div>
 
 <footer class="site-foot">
-  <a href="index.html" class="foot-logo" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch"></a>
+  <a href="/" class="foot-logo" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch" width="56" height="72"></a>
   <nav class="foot-nav" aria-label="Footer">
     <a href="the-estate.html">The Estate</a>
     <a href="villas.html">Villas</a>
+    <a href="villa-caritas.html">Villa Caritas</a>
+    <a href="villa-gaudium.html">Villa Gaudium</a>
     <a href="experiences.html">Experiences</a>
     <a href="gallery.html">Gallery</a>
     <a href="booking.html">Rates &amp; Enquiries</a>
@@ -128,30 +176,22 @@
 
 <script src="site.js"></script>
 <script>
-const TOTAL=27;
-const grid=document.getElementById('grid');
-const full=[];     // full-size images for the lightbox
-for(let i=1;i<=TOTAL;i++){
-  const n=String(i).padStart(2,'0');
-  full.push('images/gallery/gallery-'+n+'.jpg');
-  const fig=document.createElement('figure');
-  const im=document.createElement('img');
-  im.src='images/gallery/thumbs/gallery-'+n+'.jpg';im.loading='lazy';im.decoding='async';im.alt='Pax Ranch — photograph '+i;
-  fig.appendChild(im);
-  fig.tabIndex=0;
-  fig.setAttribute('role','button');
-  fig.setAttribute('aria-label','Open photograph '+i);
-  fig.addEventListener('click',()=>openLb(i-1));
-  fig.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(i-1);}});
-  grid.appendChild(fig);
-}
-
+// Photo viewer: the grid is plain HTML (crawlable); this only adds the lightbox.
+const figs=[...document.querySelectorAll('#grid figure')];
 const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCount=document.getElementById('lbCount');
+const TOTAL=figs.length;
 let cur=0;
-function show(){lbImg.src=full[cur];lbImg.alt='Pax Ranch — photograph '+(cur+1);lbCount.textContent=(cur+1)+' / '+TOTAL;}
+function show(){const f=figs[cur];lbImg.src=f.dataset.full;lbImg.alt=f.querySelector('img').alt;lbCount.textContent=(cur+1)+' / '+TOTAL;}
 function openLb(i){cur=i;show();lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbClose').focus();}
 function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
 function step(d){cur=(cur+d+TOTAL)%TOTAL;show();}
+figs.forEach((f,i)=>{
+  f.tabIndex=0;
+  f.setAttribute('role','button');
+  f.setAttribute('aria-label','Open photo: '+f.querySelector('img').alt);
+  f.addEventListener('click',()=>openLb(i));
+  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(i);}});
+});
 document.getElementById('lbClose').addEventListener('click',closeLb);
 document.getElementById('lbPrev').addEventListener('click',e=>{e.stopPropagation();step(-1);});
 document.getElementById('lbNext').addEventListener('click',e=>{e.stopPropagation();step(1);});

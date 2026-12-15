@@ -3,22 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pax Ranch — A Private Estate in Gilgil, Kenya</title>
-<meta name="description" content="Pax Ranch is a 30-acre estate in Gilgil, Kenya, with two private five-bedroom villas, Villa Caritas and Villa Gaudium, each with its own pool. Horse riding, quad biking and the estate's Ankole cattle.">
+<title>Pax Ranch | Private Villas with Pools in Gilgil, Kenya</title>
+<meta name="description" content="Pax Ranch is a 30-acre estate in Gilgil, Kenya, with two private five-bedroom villas, each with its own pool and fireplace. Horse riding and quad biking too.">
 <link rel="canonical" href="https://paxranch.com/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1f2a3f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pax Ranch">
-<meta property="og:title" content="Pax Ranch — A Private Estate in Gilgil, Kenya">
+<meta property="og:title" content="Pax Ranch | Private Villas with Pools in Gilgil, Kenya">
 <meta property="og:description" content="A 30-acre estate in Gilgil, Kenya, with two private five-bedroom villas, each with its own pool.">
 <meta property="og:url" content="https://paxranch.com/">
-<meta property="og:image" content="https://paxranch.com/images/hero-home.jpg">
+<meta property="og:image" content="https://paxranch.com/images/opt/og-estate.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aerial view of the Pax Ranch estate">
 <meta property="og:locale" content="en_KE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pax Ranch — A Private Estate in Gilgil, Kenya">
+<meta name="twitter:title" content="Pax Ranch | Private Villas with Pools in Gilgil, Kenya">
 <meta name="twitter:description" content="A 30-acre estate in Gilgil, Kenya, with two private five-bedroom villas, each with its own pool.">
-<meta name="twitter:image" content="https://paxranch.com/images/hero-home.jpg">
+<meta name="twitter:image" content="https://paxranch.com/images/opt/og-estate.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="images/logo/pax-ranch-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -27,34 +30,56 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LodgingBusiness",
-  "name": "Pax Ranch",
-  "description": "A 30-acre estate in Gilgil, Kenya, with two private five-bedroom villas, Villa Caritas and Villa Gaudium, each with an en-suite master bedroom, a private pool and a fireplace.",
-  "url": "https://paxranch.com/",
-  "image": "https://paxranch.com/images/hero-home.jpg",
-  "email": "stays@paxranch.com",
-  "priceRange": "USD 1,000 per villa per night",
-  "currenciesAccepted": "KES, USD",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Gilgil",
-    "addressRegion": "Nakuru County",
-    "addressCountry": "KE"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": -0.5006,
-    "longitude": 36.3206
-  },
-  "amenityFeature": [
-    { "@type": "LocationFeatureSpecification", "name": "Private pool", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "Fireplace", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "Horse riding", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "Quad biking", "value": true }
-  ],
-  "sameAs": [
-    "https://instagram.com/paxranchhouse",
-    "https://tiktok.com/@paxranchhouse"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://paxranch.com/#website",
+      "name": "Pax Ranch",
+      "url": "https://paxranch.com/",
+      "publisher": { "@id": "https://paxranch.com/#lodging" }
+    },
+    {
+      "@type": "LodgingBusiness",
+      "@id": "https://paxranch.com/#lodging",
+      "name": "Pax Ranch",
+      "description": "A 30-acre estate in Gilgil, Kenya, with two private five-bedroom villas, Villa Caritas and Villa Gaudium, each with an en-suite master bedroom, a private pool and a fireplace.",
+      "url": "https://paxranch.com/",
+      "logo": "https://paxranch.com/images/logo/pax-ranch-logo.svg",
+      "image": [
+        "https://paxranch.com/images/opt/og-estate.jpg",
+        "https://paxranch.com/images/opt/og-landscape.jpg",
+        "https://paxranch.com/images/opt/og-ankole.jpg"
+      ],
+      "email": "stays@paxranch.com",
+      "priceRange": "USD 1,000 per villa per night",
+      "currenciesAccepted": "KES, USD",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Gilgil",
+        "addressRegion": "Nakuru County",
+        "addressCountry": "KE"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -0.5006,
+        "longitude": 36.3206
+      },
+      "hasMap": "https://maps.app.goo.gl/CUEdxyDzbcasgZTp7",
+      "amenityFeature": [
+        { "@type": "LocationFeatureSpecification", "name": "Private pool", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Fireplace", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Horse riding", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Quad biking", "value": true }
+      ],
+      "containsPlace": [
+        { "@id": "https://paxranch.com/villa-caritas.html#villa" },
+        { "@id": "https://paxranch.com/villa-gaudium.html#villa" }
+      ],
+      "sameAs": [
+        "https://instagram.com/paxranchhouse",
+        "https://tiktok.com/@paxranchhouse"
+      ]
+    }
   ]
 }
 </script>
@@ -65,7 +90,7 @@
 <header class="site-head" id="nav">
   <div class="head-row">
     <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="mt-label">Menu</span></button>
-    <a href="index.html" class="brand" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch"></a>
+    <a href="/" class="brand" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch" width="50" height="64"></a>
     <a href="enquiry.html" class="btn head-cta">Enquire</a>
   </div>
   <nav class="head-nav" aria-label="Main">
@@ -81,12 +106,13 @@
   <div class="mo-inner">
     <button class="mo-close" id="menuClose"><span class="x" aria-hidden="true"></span> Close</button>
     <ul class="mo-primary">
-      <li><a href="index.html">Home</a></li>
+      <li><a href="/">Home</a></li>
       <li><a href="the-estate.html">The Estate</a></li>
       <li><button class="mo-sub-toggle" data-sub="villaSub" aria-expanded="false">Villas <span class="chev" aria-hidden="true">›</span></button>
         <ul class="mo-sub" id="villaSub" hidden>
-          <li><a href="villas.html#caritas">Villa Caritas</a></li>
-          <li><a href="villas.html#gaudium">Villa Gaudium</a></li>
+          <li><a href="villas.html">All villas</a></li>
+          <li><a href="villa-caritas.html">Villa Caritas</a></li>
+          <li><a href="villa-gaudium.html">Villa Gaudium</a></li>
           <li><a href="villas.html#coming-soon">Coming in 2027</a></li>
         </ul>
       </li>
@@ -103,10 +129,12 @@
 
 <main>
 <section class="hero low">
-  <div class="bg" style="background-image:url('images/hero-home.jpg')"></div>
+  <picture>
+    <source media="(max-width: 860px)" srcset="images/opt/hero-home-900.jpg">
+    <img class="bg" src="images/opt/hero-home-1600.jpg" alt="The stables at Pax Ranch, with the horse emblem on the gable" width="1600" height="1066" fetchpriority="high">
+  </picture>
   <div class="inner">
-    <h1>Pax Ranch</h1>
-    <span class="sub">A private estate in Gilgil, Kenya</span>
+    <h1>Pax Ranch <span class="sub">A private estate in Gilgil, Kenya</span></h1>
   </div>
 </section>
 
@@ -121,10 +149,10 @@
 <section class="section">
   <div class="feature reveal">
     <!-- TODO: replace with commissioned villa photography -->
-    <div class="media"><img src="images/gallery/gallery-25.jpg" alt="Aerial view of the Pax Ranch estate" loading="lazy"></div>
+    <div class="media"><img src="images/opt/gallery-25-1200.jpg" alt="Aerial view of the Pax Ranch estate" width="1200" height="675" loading="lazy"></div>
     <div class="copy">
       <span class="label">Stay at Pax Ranch</span>
-      <h2>Villa Caritas and Villa Gaudium</h2>
+      <h2><a href="villa-caritas.html">Villa Caritas</a> and <a href="villa-gaudium.html">Villa Gaudium</a></h2>
       <p>Two villas, each with five bedrooms, an en-suite master bedroom, a private pool and a fireplace. Each one is booked on its own, so your party has it to itself.</p>
       <a href="villas.html" class="btn">Discover the Villas</a>
     </div>
@@ -135,7 +163,7 @@
 
 <section class="section">
   <div class="feature flip reveal">
-    <div class="media"><img src="images/gallery/gallery-06.jpg" alt="The Pax Ranch entrance gate and sign" loading="lazy"></div>
+    <div class="media"><img src="images/opt/gallery-06-1200.jpg" alt="The Pax Ranch entrance gate and sign" width="1200" height="800" loading="lazy"></div>
     <div class="copy">
       <span class="label">The Estate</span>
       <h2>Thirty acres, and a calm that settles in.</h2>
@@ -149,7 +177,7 @@
 
 <section class="section">
   <div class="feature reveal">
-    <div class="media"><img src="images/estate-farm.jpg" alt="An Ankole bull with long curved horns" loading="lazy"></div>
+    <div class="media"><img src="images/opt/estate-farm-1200.jpg" alt="An Ankole bull with long curved horns" width="1200" height="800" loading="lazy"></div>
     <div class="copy">
       <span class="label">Experiences</span>
       <h2>Horse riding, quad biking, and the Ankole herd.</h2>
@@ -178,10 +206,12 @@
 </main>
 
 <footer class="site-foot">
-  <a href="index.html" class="foot-logo" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch"></a>
+  <a href="/" class="foot-logo" aria-label="Pax Ranch — home"><img src="images/logo/pax-ranch-logo.svg" alt="Pax Ranch" width="56" height="72"></a>
   <nav class="foot-nav" aria-label="Footer">
     <a href="the-estate.html">The Estate</a>
     <a href="villas.html">Villas</a>
+    <a href="villa-caritas.html">Villa Caritas</a>
+    <a href="villa-gaudium.html">Villa Gaudium</a>
     <a href="experiences.html">Experiences</a>
     <a href="gallery.html">Gallery</a>
     <a href="booking.html">Rates &amp; Enquiries</a>

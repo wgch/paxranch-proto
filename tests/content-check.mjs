@@ -6,7 +6,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const root = resolve(process.argv[2] || '.');
-const PUBLIC = ['index', 'the-estate', 'villas', 'experiences', 'gallery', 'booking', 'enquiry', 'contact'].map(p => p + '.html');
+const PUBLIC = ['index', 'the-estate', 'villas', 'villa-caritas', 'villa-gaudium', 'experiences', 'gallery', 'booking', 'enquiry', 'contact', '404'].map(p => p + '.html');
+const INDEXABLE = PUBLIC.filter(f => f !== '404.html');
 const SHIPPED_EXTRA = ['site.js', 'enquiry.js', 'enquiry.php', 'sitemap.xml'];
 
 const failures = [];
@@ -55,7 +56,8 @@ for (const f of [...PUBLIC, 'sitemap.xml']) {
   if (!src) continue;
   if (/(farmhouses|dining|journal)\.html/.test(src)) fail(`${f}: links to a retired/hidden page (farmhouses/dining/journal)`);
   for (const m of src.matchAll(/href="([^"#?:]+\.html)(\?[^"#]*)?(#[^"]*)?"/g)) {
-    const [, target, , frag] = m;
+    const target = m[1].replace(/^\//, '');   // 404.html uses root-relative links
+    const frag = m[3];
     if (!PUBLIC.includes(target)) { fail(`${f}: link to non-public page ${target}`); continue; }
     if (frag && frag.length > 1 && ids[target] && !ids[target].has(frag.slice(1))) fail(`${f}: anchor ${target}${frag} has no matching id`);
   }
@@ -67,11 +69,58 @@ const REQUIRED = {
   'index.html': ['Pax Ranch', 'thirty acres', 'Villa Caritas', 'Villa Gaudium', 'USD 1,000', 'Ankole', 'Horse riding', 'quad bik'],
   'the-estate.html': ['30-acre estate', 'Gilgil', 'Ankole', 'entrance'],
   'experiences.html': ['Horse riding', 'Quad biking', 'Ankole cattle'],
-  'booking.html': ['USD 1,000', 'per villa, per night', 'by email', 'Kenyan shillings', 'US dollars', 'not yet available to book'],
+  'booking.html': ['USD 1,000', 'per villa, per night', 'by email', 'Kenyan shillings', 'US dollars'],
+  'villa-caritas.html': ['<h1>Villa Caritas</h1>', 'five bedrooms', 'en-suite master bedroom', 'private pool', 'fireplace', 'families and groups', 'USD 1,000', 'Kenyan shillings', 'US dollars', 'enquiry.html?house=caritas', 'villa-gaudium.html', 'not yet available to book'],
+  'villa-gaudium.html': ['<h1>Villa Gaudium</h1>', 'five bedrooms', 'en-suite master bedroom', 'private pool', 'fireplace', 'families and groups', 'USD 1,000', 'Kenyan shillings', 'US dollars', 'enquiry.html?house=gaudium', 'villa-caritas.html', 'not yet available to book'],
 };
 for (const [f, needles] of Object.entries(REQUIRED)) {
   const src = (files[f] || '').toLowerCase();
   for (const n of needles) if (!src.includes(n.toLowerCase())) fail(`${f}: missing confirmed fact "${n}"`);
+}
+
+// 3a. SEO basics on every indexable page (from the 2026-12-13 audit). Lengths are what Google
+//     shows without truncation; the ranges are deliberately a little loose.
+const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+for (const f of INDEXABLE) {
+  const src = files[f] || '';
+  const title = decode((src.match(/<title>([^<]*)<\/title>/) || [, ''])[1]);
+  if (title.length < 30 || title.length > 65) fail(`${f}: <title> is ${title.length} chars (want 30-65): "${title}"`);
+  const desc = decode((src.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1]);
+  if (desc.length < 110 || desc.length > 165) fail(`${f}: meta description is ${desc.length} chars (want 110-165)`);
+  const h1s = (src.match(/<h1[\s>]/g) || []).length;
+  if (h1s !== 1) fail(`${f}: has ${h1s} <h1> elements (want exactly 1)`);
+  const want = f === 'index.html' ? 'https://paxranch.com/' : `https://paxranch.com/${f}`;
+  const canon = (src.match(/<link rel="canonical" href="([^"]*)"/) || [, ''])[1];
+  if (canon !== want) fail(`${f}: canonical is "${canon}", want "${want}"`);
+  const ogUrl = (src.match(/<meta property="og:url" content="([^"]*)"/) || [, ''])[1];
+  if (ogUrl !== want) fail(`${f}: og:url "${ogUrl}" does not match the canonical`);
+  if (!/name="robots" content="index, follow"/.test(src)) fail(`${f}: missing robots index,follow`);
+  if (!/name="twitter:card" content="summary_large_image"/.test(src)) fail(`${f}: missing twitter:card`);
+  const og = (src.match(/<meta property="og:image" content="https:\/\/paxranch\.com\/([^"]*)"/) || [, ''])[1];
+  if (!og || !existsSync(join(root, og))) fail(`${f}: og:image "${og}" missing or not an existing local file`);
+  if (/style="background-image/.test(src)) fail(`${f}: hero uses a CSS background image (LCP must be a real <img>)`);
+}
+// Structured data must parse; images need alt text and intrinsic size (CLS).
+for (const f of PUBLIC) {
+  const src = files[f] || '';
+  for (const m of src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { JSON.parse(m[1]); } catch (e) { fail(`${f}: JSON-LD does not parse (${e.message})`); }
+  }
+  for (const m of src.matchAll(/<img\b[^>]*>/g)) {
+    const tag = m[0];
+    if (/id="lbImg"/.test(tag)) continue;   // lightbox placeholder, filled by JS
+    if (!/\salt="/.test(tag)) fail(`${f}: <img> without alt: ${tag.slice(0, 80)}`);
+    if (!/\swidth="\d+"/.test(tag) || !/\sheight="\d+"/.test(tag)) fail(`${f}: <img> without width/height: ${tag.slice(0, 80)}`);
+    const srcAttr = (tag.match(/\ssrc="([^"]+)"/) || [, ''])[1].replace(/^\//, '');
+    if (srcAttr && !existsSync(join(root, srcAttr))) fail(`${f}: <img> source does not exist: ${srcAttr}`);
+  }
+}
+if (files['404.html'] && !/name="robots" content="noindex"/.test(files['404.html'])) fail('404.html: must be noindex');
+if (!/ErrorDocument 404 \/404\.html/.test(existsSync(join(root, '.htaccess')) ? read('.htaccess') : '')) fail('.htaccess: missing ErrorDocument 404 /404.html');
+const sm = files['sitemap.xml'] || '';
+for (const f of INDEXABLE) {
+  const loc = f === 'index.html' ? 'https://paxranch.com/' : `https://paxranch.com/${f}`;
+  if (!sm.includes(`<loc>${loc}</loc>`)) fail(`sitemap.xml: missing ${loc}`);
 }
 
 // 3b. Every public page shows the owner-approved logo (v2, 2026-12-13) and its SVG favicon.

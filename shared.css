@@ -9,7 +9,7 @@
   --white:#ffffff;
   --paper:#f6f5f2;           /* alternate section background */
   --ink:#333333;             /* headings */
-  --text:#767676;            /* body text, labels — 4.5:1 on white */
+  --text:#6b6b6b;            /* body text, labels — 5.3:1 on white, 4.9:1 on --paper (AA) */
   --navy:#1f2a3f;            /* the single accent: buttons, links, focus */
   --rule:#e3e3e3;            /* hairlines between sections */
   --ok:#2f5b3a;
@@ -75,7 +75,8 @@ h3{font-size:clamp(1.3rem,1.8vw,1.6rem)}
 /* ============ HERO — full-bleed photo, centred title ============ */
 .hero{position:relative;height:calc(100vh - var(--head-h));min-height:460px;max-height:860px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--white);overflow:hidden}
 .hero.short{height:58vh;min-height:380px}
-.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);animation:slowZoom 14s ease-out forwards}
+/* The hero photo is a real <img> (fetchpriority=high) so the browser finds it before CSS loads — it is the page's LCP. */
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.04);animation:slowZoom 14s ease-out forwards}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,30,.28) 0%,rgba(15,20,30,.34) 60%,rgba(15,20,30,.46) 100%)}
 .hero .inner{position:relative;z-index:1;padding:0 24px;max-width:900px}
 .hero.low{align-items:flex-end}                   /* keeps the title off the stables' horse emblem */
@@ -116,11 +117,43 @@ hr.rule{max-width:1200px;margin:0 auto;border:0;border-top:1px solid var(--rule)
 .facts dt{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--text)}
 .facts dd{font-family:var(--display);font-weight:300;font-size:1.35rem;color:var(--ink);margin-top:6px}
 
-/* Text-led blocks (villas, coming soon) */
-.villa{max-width:760px;margin:0 auto;text-align:center}
-.villa h2{margin-bottom:16px}
-.villa .btn{margin-top:28px}
-.names{font-family:var(--display);font-weight:300;font-size:clamp(1.5rem,2.6vw,2.2rem);color:var(--ink);margin:6px 0 18px}
+/* Breadcrumbs */
+.crumbs{max-width:1200px;margin:0 auto;padding:22px 40px 0;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--text)}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.crumbs li+li::before{content:"›";margin-right:8px;color:#a3a3a3}
+.crumbs a{color:var(--ink)}
+.crumbs a:hover{color:var(--navy)}
+@media(max-width:860px){.crumbs{padding:16px 20px 0}}
+
+/* Villa hub cards */
+.villa-cards{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1100px;margin:0 auto}
+.villa-card{text-align:center}
+.villa-card h2{margin:4px 0 14px}
+.villa-card p{max-width:420px;margin:0 auto}
+.villa-card .actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:26px}
+@media(max-width:860px){.villa-cards{grid-template-columns:1fr;gap:56px}}
+
+/* Villa page — Delaire lodge layout: centred title, spec line, intro, CTA, photo pair, small-caps sections */
+.villa-top{max-width:760px;margin:0 auto;text-align:center}
+.villa-top h1{font-size:clamp(2.2rem,4vw,3.2rem)}
+.spec{display:block;margin-top:16px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--text)}
+.villa-top p{margin-top:24px;font-family:var(--display);font-weight:300;font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.6;color:var(--ink)}
+.villa-top .btn{margin-top:32px}
+.duo{display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:end;max-width:1200px;margin:0 auto}
+.duo figure{margin:0;overflow:hidden;background:var(--paper)}
+.duo figure:first-child{aspect-ratio:3/2}
+.duo figure:last-child{aspect-ratio:4/5}
+.duo img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.duo{grid-template-columns:1fr}.duo figure:last-child{aspect-ratio:3/2}}
+.panel{max-width:900px;margin:0 auto;padding:40px 0;border-top:1px solid var(--rule)}
+.panel:last-child{border-bottom:1px solid var(--rule)}
+.panel h2{font-family:var(--sans);font-size:16px;letter-spacing:1px;text-transform:uppercase;color:var(--ink);margin-bottom:18px}
+.panel ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 32px}
+.panel li{padding-left:18px;position:relative}
+.panel li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1px;background:var(--navy)}
+.panel p+p{margin-top:12px}
+.panel .btn{margin-top:22px}
+@media(max-width:600px){.panel ul{grid-template-columns:1fr}}
 
 /* Rate card */
 .rate{max-width:760px;margin:0 auto;text-align:center;border:1px solid var(--rule);padding:56px 32px}
@@ -132,7 +165,7 @@ hr.rule{max-width:1200px;margin:0 auto;border:0;border-top:1px solid var(--rule)
 .form{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}
 .form .full{grid-column:1/-1}
 .form label{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--text);margin-bottom:6px}
-.form input,.form select,.form textarea{width:100%;padding:12px 0;border:0;border-bottom:1px solid #c8c8c8;border-radius:0;background:transparent;font-family:var(--sans);font-size:16px;color:var(--ink)}
+.form input,.form select,.form textarea{width:100%;padding:12px 0;border:0;border-bottom:1px solid #8f8f8f;border-radius:0;background:transparent;font-family:var(--sans);font-size:16px;color:var(--ink)}
 .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-bottom-color:var(--navy);box-shadow:0 1px 0 var(--navy)}
 .form textarea{min-height:130px;resize:vertical}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -213,10 +246,11 @@ body.enq-body{padding-top:0}
 .step-error.show{display:block}
 .enq-step[hidden]{display:none}
 .enq-step .form{max-width:none;margin:0}
-.enq-photo{position:sticky;top:0;height:100vh;background-size:cover;background-position:center}
+.enq-wrap>picture{display:block;position:sticky;top:0;height:100vh}   /* the <picture> is the grid item; sticky must live on it */
+.enq-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 @media(max-width:900px){
   .enq-wrap{grid-template-columns:1fr}
-  .enq-photo{position:static;height:200px;order:-1}
+  .enq-wrap>picture{position:static;height:200px;order:-1}
   .enq-panel{padding:28px 20px 56px}
   .enq-top{margin-bottom:40px}
 }

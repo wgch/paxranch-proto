@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: ca52226e-4a4f-43c3-8159-744a6ebb4d0c
-  modified: 2026-12-13T13:51:14.056Z
+  modified: 2026-12-15T06:13:11.919Z
 ---
 
 **Live host:** paxranch.com is Apache on GoDaddy shared hosting, behind a bot-protection JavaScript challenge (page title "One moment, please…"). Production uploads are manual via cPanel. **Since 2026-12-13 the live site matches commit `3e8d07b`** (the Delaire redesign, PR #14). It was built with `.qa/build-deploy-zip.sh`, which uses `git archive`: the zip stores no Unix permissions, so extraction applies the server's defaults and the 600-permissions 403 can't recur. The May 2026 `paxranch-proto.zip` was the likely source of that 403.
@@ -16,7 +16,13 @@ metadata:
 - Before any upload this must print nothing: `find . \( -path ./.git -o -path ./.qa -o -name .env \) -prune -o \( -type d -not -perm -o+rx -o -type f -not -perm -o+r \) -print` (local `images/` was 700 with 41 photos at 600 until 2026-09-27 — it would have 403'd every image).
 - Never upload internal files: `project-brief.md` (deleted from the server 2026-09-28), `docs/`, `.qa/`, `.claude/`, `.vercel/`, `images/gallery.zip`.
 
-**Canonical-host redirects (added 2026-12-13, unverified live until the SEO release is uploaded):** before then, `http://` and `www.` both served the full site with 200 (one paced request each). `.htaccess` now 301s both to `https://paxranch.com`, and `/index.html` to `/`. The rule relies on `%{HTTPS}`, which is safe only while Apache answers directly. If a proxy or CDN is ever put in front, it will loop. `ErrorDocument 404 /404.html` must be a local path; a full URL makes Apache return a 302. `404.html` uses root-relative URLs because it's served at any path.
+**How to verify the live site (works despite the bot challenge):** open paxranch.com in the built-in browser, then run `fetch()` from inside the page. Same-origin requests carry the challenge cookie and get real responses: status codes, headers, `redirect:'manual'` → `opaqueredirect`. To check a deploy matches a commit, compare each file's byte length with `git cat-file -s <sha>:<file>`.
+
+**The host modifies pages:** GoDaddy appends a ~458-byte monitoring script (`img1.wsimg.com/traffic-assets/js/tccl.min.js`) after `</body>` on every HTML page. So live HTML is always 458 bytes larger than git, while CSS/XML/images match exactly. Opting out goes through GoDaddy support. Also, the host ignores `ErrorDocument 404 /404.html`: missing URLs return a correct 404 with its own plain body (verified 2026-12-15).
+
+**Stacked PR footgun:** `gh pr merge --delete-branch` on a PR that another PR is based on CLOSES the dependent PR; GitHub only re-targets it when the branch is deleted from the web UI. On 2026-12-15 this closed #16. Merge stacked PRs bottom-up without `--delete-branch` (delete afterwards), or base both on `main`.
+
+**Canonical-host redirects (added 2026-12-13, verified live 2026-12-15):** before then, `http://` and `www.` both served the full site with 200 (one paced request each). `.htaccess` now 301s both to `https://paxranch.com`, and `/index.html` to `/`. The rule relies on `%{HTTPS}`, which is safe only while Apache answers directly. If a proxy or CDN is ever put in front, it will loop. `ErrorDocument 404 /404.html` must be a local path; a full URL makes Apache return a 302. `404.html` uses root-relative URLs because it's served at any path.
 
 **Google listing:** the footer's Maps link resolves to a Google place named "Pax Ranch House" at -0.48877, 36.35283. The JSON-LD geo (-0.5006, 36.3206) is about 3.8 km away. Don't "fix" the geo without the owner confirming the pin.
 

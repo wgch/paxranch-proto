@@ -19,7 +19,6 @@ _Last updated 2026-12-13._ Deployment is a manual upload through GoDaddy cPanel;
   - whether both villas can be booked together for one group
 - **Location wording:** can we say "near Lake Naivasha" (no distances)?
 - **Villa photography.** There are no photos of either villa, a pool, interiors, horse riding or quad biking. Those sections use honest estate shots or are text-only, marked `TODO: commissioned photography`.
-- **New logo (v2, "PAX RANCH") awaiting owner preview.** It's on branch `feat/pax-ranch-logo` and not yet uploaded. The live site still shows the "PAX RANCH HOUSE" logo until this zip goes up.
 - `favicon.ico` still has the old art, though modern browsers use the new SVG favicon. Regenerate the `.ico` when a tool is available. The old logo PNGs in `images/logo/` are now unused.
 - **Unconfirmed contact details still shown:** `stays@paxranch.com`, Instagram/TikTok `@paxranchhouse`, and the Google Maps link. Confirm or correct.
 - **Exclusive Use:** the owner confirmed it is bookable (no price), but the user chose to leave it off the site for now. Revisit.
@@ -32,17 +31,21 @@ _Last updated 2026-12-13._ Deployment is a manual upload through GoDaddy cPanel;
 - `.htaccess` now has redirects (farmhouses → villas 301; dining/journal → home 302). Spot-check them on the live host after uploading; local preview ignores `.htaccess`.
 
 ### Other
-- **After uploading the SEO release, verify on the live host** (in a real browser; curl gets the bot challenge):
-  - a missing URL returns **404** with the new page, not 500;
-  - `http://paxranch.com` and `https://www.paxranch.com` both 301 to `https://paxranch.com/`;
-  - `/index.html` 301s to `/`.
-  If the https rule ever loops, a proxy has been put in front; remove that rule first.
+- **The custom 404 page isn't served.** Missing URLs correctly return **404** (verified 2026-12-15), but with the host's plain "404 Not Found" body, not `404.html`. Something at server level overrides `ErrorDocument`. That's fine for SEO (the status is what counts) but bad for visitors. Ask GoDaddy support why `ErrorDocument 404 /404.html` in `.htaccess` is ignored.
+- **GoDaddy injects a monitoring script into every page.** Every HTML page gets a `tccl.min.js` script from `img1.wsimg.com`, added after `</body>` ("Monitoring performance… to opt out, contact web hosting support"). It's an extra third-party script on every page view, undisclosed. Consider opting out via GoDaddy support.
 - Spot-check the redirects on the live host: `/farmhouses.html` → Villas, `/dining.html` and `/journal.html` → home. Not yet verified after the 2026-12-13 upload.
 - On the live host, missing files return HTTP 500 instead of 404. That hurts SEO. The fix is a working `ErrorDocument 404`, which needs checking against the server's configuration.
 - Unused files: `images/quote-band.jpg`, `images/logo/pax-badge.svg` and the old house photos (`house-cottage-*`, `house-main-1..5`). `house-main-exterior.jpg` is still used: it shows the stables. Remove them, or keep them deliberately.
 
 ## Done
-- **2026-12-13: SEO release** (branch `feat/seo-villa-pages`, PR pending owner preview; **not deployed**).
+- **2026-12-15: SEO release and new logo verified LIVE.** The live site matches commit `414eefa` byte for byte, apart from GoDaddy's injected script. Checked in a real browser:
+  - villa pages served, with their canonical, H1 and valid JSON-LD;
+  - missing URLs return 404;
+  - `http://www.paxranch.com/…` → `https://paxranch.com/…`;
+  - `/index.html` and `/farmhouses.html` redirect;
+  - gzip is on.
+  Logo PR #15 merged. SEO PR #16 was closed by accident: merging #15 deleted its base branch. It was re-opened as a new PR against `main` and merged.
+- **2026-12-13: SEO release** (branch `feat/seo-villa-pages`).
   - New pages: `villa-caritas.html` and `villa-gaudium.html`, in Delaire's lodge-page layout, with Accommodation/Offer/Breadcrumb JSON-LD. `villas.html` is now an overview with a card for each villa.
   - Titles, descriptions and H1s rewritten for search. JSON-LD added: WebSite, a fuller LodgingBusiness, breadcrumbs on every page.
   - Hero photos are now real `<img>`/`<picture>` with `fetchpriority`. Recompressed via `scripts/optimize-images.sh` (heroes 0.8–1.6 MB → 0.2–0.5 MB desktop, 70–250 KB mobile).
